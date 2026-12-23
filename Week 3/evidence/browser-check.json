@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "checks": [
+    "Empty input cannot be sent",
+    "New chat uses a separate ID and recalls its own language",
+    "Switching restores the original transcript and ID",
+    "Switching is disabled during a request",
+    "A 502 displays an error without an assistant reply",
+    "Map chat list resets on refresh",
+    "Persistent chat reopens after refresh"
+  ],
+  "requests": [
+    {
+      "endpoint": "/api/tutor/chat",
+      "conversationId": "edde10e8-9c58-46b2-9786-2bf4d2853990",
+      "prompt": "My preferred language is JavaScript. 03ef8efa"
+    },
+    {
+      "endpoint": "/api/tutor/chat",
+      "conversationId": "8676f21b-2f51-443c-b0e1-c073b7703652",
+      "prompt": "My preferred language is Python. 26f70ae9"
+    },
+    {
+      "endpoint": "/api/tutor/chat",
+      "conversationId": "8676f21b-2f51-443c-b0e1-c073b7703652",
+      "prompt": "Which language did I prefer?"
+    },
+    {
+      "endpoint": "/api/tutor/chat",
+      "conversationId": "edde10e8-9c58-46b2-9786-2bf4d2853990",
+      "prompt": "Which language did I prefer?"
+    },
+    {
+      "endpoint": "/api/tutor/chat",
+      "conversationId": "edde10e8-9c58-46b2-9786-2bf4d2853990",
+      "prompt": "Simulated failure"
+    },
+    {
+      "endpoint": "/api/ai/chat",
+      "conversationId": "3b95e147-7f13-46fc-8850-1b57790c89e2",
+      "prompt": "Explain closures with a small example. d821d8d5"
+    }
+  ]
+}

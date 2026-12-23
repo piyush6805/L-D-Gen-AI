@@ -1,0 +1,276 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "group": "01",
+      "method": "POST",
+      "path": "/tutor/chat",
+      "request": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-A",
+        "prompt": "My preferred language is JavaScript."
+      },
+      "status": 200,
+      "response": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-A",
+        "response": "Got it—I’ll use JavaScript for examples."
+      }
+    },
+    {
+      "group": "01",
+      "method": "POST",
+      "path": "/tutor/chat",
+      "request": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-B",
+        "prompt": "My preferred language is Python."
+      },
+      "status": 200,
+      "response": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-B",
+        "response": "Got it—I’ll use Python for coding examples. What would you like to work on?"
+      }
+    },
+    {
+      "group": "01",
+      "method": "POST",
+      "path": "/tutor/chat",
+      "request": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-A",
+        "prompt": "Which language did I prefer?"
+      },
+      "status": 200,
+      "response": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-A",
+        "response": "You prefer JavaScript."
+      }
+    },
+    {
+      "group": "01",
+      "method": "POST",
+      "path": "/tutor/chat",
+      "request": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-B",
+        "prompt": "Which language did I prefer?"
+      },
+      "status": 200,
+      "response": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-B",
+        "response": "You prefer Python."
+      }
+    },
+    {
+      "group": "01",
+      "method": "DELETE",
+      "path": "/tutor/conversations/check-d660efb6-57f6-4b21-9dca-e8506f409333-A",
+      "status": 204,
+      "response": null
+    },
+    {
+      "group": "01",
+      "method": "POST",
+      "path": "/tutor/chat",
+      "request": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-A",
+        "prompt": "Which language did I prefer?"
+      },
+      "status": 200,
+      "response": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-A",
+        "response": "I don’t see a language preference in this conversation. Which language did you prefer?"
+      }
+    },
+    {
+      "group": "01",
+      "method": "POST",
+      "path": "/tutor/chat",
+      "request": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-B",
+        "prompt": "Which language did I prefer?"
+      },
+      "status": 200,
+      "response": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-B",
+        "response": "You prefer Python."
+      }
+    },
+    {
+      "group": "01",
+      "method": "POST",
+      "path": "/tutor/chat",
+      "request": {
+        "conversationId": "bad id",
+        "prompt": "Hi"
+      },
+      "status": 400,
+      "response": {
+        "error": "Invalid conversation ID or prompt."
+      }
+    },
+    {
+      "group": "01",
+      "method": "POST",
+      "path": "/tutor/chat",
+      "request": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-A",
+        "prompt": " "
+      },
+      "status": 400,
+      "response": {
+        "error": "Invalid conversation ID or prompt."
+      }
+    },
+    {
+      "group": "03",
+      "method": "POST",
+      "path": "/ai/chat",
+      "request": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-A",
+        "prompt": "My preferred language is JavaScript."
+      },
+      "status": 200,
+      "response": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-A",
+        "response": "Got it—I’ll use JavaScript for examples and explanations."
+      }
+    },
+    {
+      "group": "03",
+      "method": "POST",
+      "path": "/ai/chat",
+      "request": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-B",
+        "prompt": "My preferred language is Python."
+      },
+      "status": 200,
+      "response": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-B",
+        "response": "Got it—I’ll use Python for coding examples."
+      }
+    },
+    {
+      "group": "01",
+      "method": "POST",
+      "path": "/tutor/chat",
+      "request": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-B",
+        "prompt": "Which language did I prefer?"
+      },
+      "status": 200,
+      "response": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-B",
+        "response": "I don’t have enough context to know which language you preferred. Which languages were you choosing between?"
+      }
+    },
+    {
+      "group": "03",
+      "method": "POST",
+      "path": "/ai/chat",
+      "request": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-A",
+        "prompt": "Which language did I prefer?"
+      },
+      "status": 200,
+      "response": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-A",
+        "response": "You prefer JavaScript."
+      }
+    },
+    {
+      "group": "03",
+      "method": "GET",
+      "path": "/conversations/check-d660efb6-57f6-4b21-9dca-e8506f409333-A/messages",
+      "status": 200,
+      "response": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-A",
+        "messages": [
+          {
+            "role": "user",
+            "content": "My preferred language is JavaScript."
+          },
+          {
+            "role": "assistant",
+            "content": "Got it—I’ll use JavaScript for examples and explanations."
+          },
+          {
+            "role": "user",
+            "content": "Which language did I prefer?"
+          },
+          {
+            "role": "assistant",
+            "content": "You prefer JavaScript."
+          }
+        ]
+      }
+    },
+    {
+      "group": "03",
+      "method": "GET",
+      "path": "/conversations",
+      "status": 200,
+      "response": [
+        {
+          "id": "check-d660efb6-57f6-4b21-9dca-e8506f409333-A",
+          "title": "My preferred language is JavaScript.",
+          "updatedAt": "2026-12-23T20:05:48.622Z"
+        },
+        {
+          "id": "check-d660efb6-57f6-4b21-9dca-e8506f409333-B",
+          "title": "My preferred language is Python.",
+          "updatedAt": "2026-12-23T20:05:40.870Z"
+        }
+      ]
+    },
+    {
+      "group": "03",
+      "method": "GET",
+      "path": "/conversations/unknown/messages",
+      "status": 404,
+      "response": {
+        "error": "Conversation not found."
+      }
+    },
+    {
+      "group": "03",
+      "method": "GET",
+      "path": "/conversations/bad%20id/messages",
+      "status": 400,
+      "response": {
+        "error": "Invalid conversation ID."
+      }
+    },
+    {
+      "group": "01",
+      "method": "POST",
+      "path": "/tutor/chat",
+      "request": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-A",
+        "prompt": "Fail safely"
+      },
+      "status": 502,
+      "response": {
+        "error": "Tutor generation failed."
+      }
+    },
+    {
+      "group": "03",
+      "method": "POST",
+      "path": "/ai/chat",
+      "request": {
+        "conversationId": "check-d660efb6-57f6-4b21-9dca-e8506f409333-A",
+        "prompt": "Fail safely"
+      },
+      "status": 502,
+      "response": {
+        "error": "Tutor generation failed."
+      }
+    },
+    {
+      "group": "03",
+      "method": "GET",
+      "path": "/conversations",
+      "status": 500,
+      "response": {
+        "error": "Database or server error."
+      }
+    }
+  ]
+}
