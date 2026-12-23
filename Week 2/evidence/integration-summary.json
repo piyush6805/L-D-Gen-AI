@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "modelCalls": 12,
+  "requests": 41,
+  "database": "local MongoDB test database",
+  "checks": "Persistence counts, stale preview, validation, provider failure and approval state"
+}
