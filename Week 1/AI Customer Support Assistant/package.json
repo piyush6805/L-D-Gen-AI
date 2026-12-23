@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "check:provider": "node scripts/check-provider.js"
   },
   "dependencies": {
-    "@google/genai": "^1.0.0",
     "dotenv": "^16.4.7",
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "openai": "^7.82.1"
   }
 }

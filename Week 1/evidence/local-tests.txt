@@ -1,0 +1,84 @@
+
+> ai-engineering-week-1@1.0.0 test
+> node --test test/*.test.js
+
+TAP version 13
+# Subtest: 01 support handles six requests and rejects invalid input before generation
+ok 1 - 01 support handles six requests and rejects invalid input before generation
+  ---
+  duration_ms: 204.4908
+  ...
+# Subtest: 02 interview validates and sends rubric and candidate data to invoke
+ok 2 - 02 interview validates and sends rubric and candidate data to invoke
+  ---
+  duration_ms: 85.1469
+  ...
+# [tool] tavily_search {"query":"Frontend Developer India"}
+# [tool] tavily_search {"query":"Backend Developer India"}
+# [tool] tavily_search {"query":"AI Engineer UK"}
+# [tool] tavily_search {"query":"Data Engineer Canada"}
+# [tool] tavily_search {"query":"Mobile Developer Australia"}
+# Subtest: 03 career executes search and returns final text, validates profile
+ok 3 - 03 career executes search and returns final text, validates profile
+  ---
+  duration_ms: 193.2705
+  ...
+# [tool] get_university_information {"topic":"library"}
+# [tool] get_university_information {"topic":"fees"}
+# [tool] get_university_information {"topic":"attendance"}
+# [tool] get_university_information {"topic":"examination"}
+# [tool] get_university_information {"topic":"fees"}
+# [tool] get_university_information {"topic":"hostel"}
+# [tool] get_university_information {"topic":"scholarship"}
+# Subtest: 04 helpdesk executes one or more lookup tools
+ok 4 - 04 helpdesk executes one or more lookup tools
+  ---
+  duration_ms: 115.2229
+  ...
+# [tool] get_total_expenses {}
+# [tool] get_category_expenses {"category":"food"}
+# [tool] get_expense_breakdown {}
+# [tool] get_budget_status {}
+# [tool] get_budget_status {"proposedAmount":8000}
+# [tool] get_category_expenses {"category":"rent"}
+# [tool] get_expense_breakdown {}
+# [tool] get_budget_status {}
+# Subtest: 05 calculations match the reference data and tools validate inputs
+ok 5 - 05 calculations match the reference data and tools validate inputs
+  ---
+  duration_ms: 133.9431
+  ...
+# [tool] search_product {"productName":"MacBook Air"}
+# [tool] filter_products {"category":"laptop","maxPrice":60000}
+# [tool] check_stock {"productName":"Dell Inspiron"}
+# [tool] filter_products {"category":"laptop","maxPrice":60000,"minRamGB":16}
+# [tool] search_product {"productName":"ASUS Vivobook"}
+# [tool] tavily_search {"query":"ASUS Vivobook price"}
+# [tool] calculate_bundle {"items":[{"productName":"ASUS Vivobook","quantity":1},{"productName":"Logitech Mouse","quantity":1}],"budget":60000}
+# Subtest: 06 catalogue filters and agent tool calls preserve stock and budget
+ok 6 - 06 catalogue filters and agent tool calls preserve stock and budget
+  ---
+  duration_ms: 143.2438
+  ...
+# [upstream] /interview/evaluate Empty response
+# Provider request failed: Error
+# Subtest: upstream failures and empty responses return 502
+ok 7 - upstream failures and empty responses return 502
+  ---
+  duration_ms: 21.6566
+  ...
+# [tool] tavily_search {"query":"Backend Developer India"}
+# Subtest: search failures and unsupported source links are handled
+ok 8 - search failures and unsupported source links are handled
+  ---
+  duration_ms: 24.0438
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3961.6136

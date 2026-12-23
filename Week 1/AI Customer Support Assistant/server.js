@@ -1,17 +1,28 @@
 import 'dotenv/config';
 import express from 'express';
-import { GoogleGenAI } from '@google/genai';
+import OpenAI from 'openai';
+import { pathToFileURL } from 'node:url';
 
 const PORT = Number.parseInt(process.env.PORT ?? '3000', 10);
-const MODEL = process.env.GEMINI_MODEL ?? 'gemini-2.5-flash';
-const API_KEY = process.env.GEMINI_API_KEY;
+const MODEL = process.env.AICREDITS_MODEL || 'openai/gpt-6-luna';
+const API_KEY = process.env.AICREDITS_API_KEY;
+const BASE_URL = process.env.AICREDITS_BASE_URL;
 
-if (!API_KEY) {
-  throw new Error('GEMINI_API_KEY is required. Copy .env.example to .env and add your key.');
+let genAI;
+function getClient() {
+  if (!API_KEY || !BASE_URL) throw new Error('AICREDITS_API_KEY and AICREDITS_BASE_URL are required.');
+  genAI ??= new OpenAI({ apiKey: API_KEY, baseURL: BASE_URL, maxRetries: 1 });
+  return genAI;
 }
 
-// Reuse one SDK client for every request.
-const genAI = new GoogleGenAI({ apiKey: API_KEY });
+async function generateWithProvider({ model, contents }) {
+  const result = await getClient().chat.completions.create({
+    model, messages: [{ role: 'user', content: contents }], temperature: 0.2,
+  });
+  return { text: result.choices[0]?.message?.content };
+}
+
+export function createSupportApp({ generateContent = generateWithProvider } = {}) {
 const app = express();
 app.use(express.json({ limit: '32kb' }));
 
@@ -63,15 +74,15 @@ ${complaint.trim()}
 CUSTOMER SUPPORT REPLY:`;
 
   try {
-    const result = await genAI.models.generateContent({ model: MODEL, contents: prompt });
+    const result = await generateContent({ model: MODEL, contents: prompt });
     const responseText = result.text?.trim();
     if (!responseText) {
-      console.error('Gemini returned an empty response.');
+      console.error('Provider returned an empty response.');
       return res.status(502).json({ error: 'Unable to draft a support reply right now.' });
     }
     return res.json({ response: responseText });
   } catch (error) {
-    console.error('Gemini request failed:', error instanceof Error ? error.message : 'Unknown error');
+    console.error('Provider request failed:', error?.status ?? error?.code ?? error?.name ?? 'Unknown error');
     return res.status(502).json({ error: 'Unable to draft a support reply right now.' });
   }
 });
@@ -87,6 +98,12 @@ app.use((error, req, res, next) => {
   return res.status(500).json({ error: 'Internal server error.' });
 });
 
-app.listen(PORT, () => {
+return app;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  getClient();
+  createSupportApp().listen(PORT, () => {
   console.log(`Customer support API listening on http://localhost:${PORT}`);
-});
+  });
+}

@@ -1,13 +1,15 @@
 # AI Customer Support Assistant
 
-Express API for drafting customer support replies grounded in the company policies in [01-customer-support.md](../01-customer-support.md). The Gemini SDK client is created once and reused.
+Express API for drafting customer support replies grounded in the company policies in [01-customer-support.md](./01-customer-support.md). The AICredits client is created once and reused.
 
 ## Set up
 
 1. Install Node.js 20 or later.
 2. Install dependencies with `npm install`.
-3. Copy `.env.example` to `.env` and set `GEMINI_API_KEY` to your Gemini API key. The default model is `gemini-2.5-flash`; set `GEMINI_MODEL` to another model available to your account if needed. `.env` is ignored by Git.
+3. Copy `.env.example` to `.env` and set `AICREDITS_API_KEY` and `AICREDITS_BASE_URL`. The default model is `openai/gpt-6-luna`; set `AICREDITS_MODEL` to another available model if needed. `.env` is ignored by Git.
 4. Start the API with `npm start` (or `npm run dev` to restart on file changes).
+
+Run `npm run check:provider` to check connectivity with a short request.
 
 The server listens on port 3000 by default. Set `PORT` in `.env` to change it.
 
@@ -31,7 +33,7 @@ Allowed tones are `professional`, `friendly`, and `apologetic`. Each field must 
 }
 ```
 
-Invalid input returns HTTP 400. Gemini errors or empty model output return HTTP 502 with a generic message.
+Invalid input returns HTTP 400. Provider errors or empty model output return HTTP 502 with a generic message.
 
 ## Try it
 
